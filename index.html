@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSAS Ekonomi Kelas XI TH 2026/27</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--ink2:rgba(255,255,255,.72);--glass:rgba(255,255,255,.12);--edge:rgba(255,255,255,.38);--ok:#5df2b0;--bad:#ff7b8e;--acc:#8ab4ff}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#0b1030;overflow-x:hidden;line-height:1.55}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#101a4f,#2a1458 55%,#0d3a5c)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:float 18s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;background:#3b82f6;top:-12vmax;left:-10vmax}
+.b2{width:40vmax;height:40vmax;background:#c026d3;bottom:-14vmax;right:-8vmax;animation-delay:-6s}
+.b3{width:28vmax;height:28vmax;background:#06b6d4;top:35%;left:45%;animation-delay:-11s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -12px 24px rgba(255,255,255,.04),0 20px 50px rgba(3,6,30,.45)}
+.wrap{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 60px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.hero{padding:34px 28px;margin-top:6vh}
+.hero p{color:var(--ink2);margin:14px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{padding:6px 14px;border-radius:99px;font-size:.85rem;font-weight:600;background:var(--glass);border:1px solid var(--edge)}
+input[type=text]{width:100%;padding:14px 18px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.1);color:#fff;font:inherit;outline:none;margin-bottom:16px}
+input::placeholder{color:rgba(255,255,255,.55)}
+input:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn{font:inherit;font-weight:700;color:#fff;cursor:pointer;padding:13px 26px;border-radius:99px;border:1px solid var(--edge);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 20px rgba(3,6,30,.35);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(145deg,rgba(138,180,255,.75),rgba(140,90,255,.5))}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.top{position:sticky;top:10px;z-index:5;padding:14px 20px;margin-bottom:16px;display:flex;align-items:center;gap:14px;border-radius:99px}
+.top b{white-space:nowrap;font-size:.9rem}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#8ab4ff,#e0a8ff);transition:width .35s}
+.card{padding:26px 24px}
+.qn{font-size:.85rem;color:var(--ink2);font-weight:600;margin-bottom:8px}
+.q{font-size:1.08rem;font-weight:600;white-space:pre-line;margin-bottom:18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:#fff;cursor:pointer;padding:13px 16px;margin-bottom:10px;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);transition:background .2s,transform .15s,border-color .2s}
+.opt:hover{background:rgba(255,255,255,.18)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.18)}
+.opt.sel{background:rgba(138,180,255,.35);border-color:#cfe0ff;transform:scale(1.01)}
+.opt.sel .k{background:#fff;color:#1b2a6b}
+.opt.ok{background:rgba(93,242,176,.25);border-color:var(--ok)}
+.opt.no{background:rgba(255,123,142,.25);border-color:var(--bad)}
+.exp{display:none;margin-top:6px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid var(--edge);font-size:.93rem}.exp.on{display:block}.exp b{display:block;margin-bottom:4px;font-size:1rem}.exp.g b{color:var(--ok)}.exp.r b{color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding:14px;border-radius:20px}
+.dot{width:30px;height:30px;border-radius:50%;font:inherit;font-size:.75rem;font-weight:700;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.dot.done{background:rgba(138,180,255,.5)}.dot.cur{outline:2px solid #fff}
+.score{text-align:center;padding:36px 24px}
+.big{font-size:4.5rem;font-weight:800;line-height:1.1}
+.stats{display:flex;justify-content:center;gap:12px;margin:18px 0 24px;flex-wrap:wrap}
+.rev{padding:20px;margin-top:14px;border-radius:22px}
+.rev .q{font-size:.98rem;margin-bottom:10px}
+.rev p{font-size:.88rem;color:var(--ink2)}
+.rev .t{color:var(--ok)}.rev .f{color:var(--bad)}
+.note{font-size:.85rem;color:var(--ink2);margin-top:10px;min-height:1.2em}
+@media(max-width:480px){.card,.hero{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<main class="wrap">
+
+<section id="s0" class="screen on">
+  <div class="glass hero">
+    <h1>PENILAIAN SUMATIF AKHIR SEMESTER<br>TH 2026/27</h1>
+    <p>Mata Pelajaran: Ekonomi &nbsp;|&nbsp; Kelas: XI<br>Pilih satu jawaban. Benar atau salahnya langsung tampil beserta penjelasannya, dan jawaban tidak bisa diubah setelah dipilih.</p>
+    <div class="meta"><span class="chip">40 soal</span><span class="chip">Pilihan ganda A–E</span><span class="chip">Skor 0–100</span></div>
+    <input type="text" id="nm" placeholder="Tulis nama lengkap" autocomplete="name">
+    <button class="btn main" id="go">Mulai kuis</button>
+    <p class="note" id="err"></p>
+  </div>
+</section>
+
+<section id="s1" class="screen">
+  <div class="glass top"><b id="who"></b><div class="bar"><i id="pb"></i></div><b id="cnt"></b></div>
+  <div class="glass card">
+    <div class="qn" id="qn"></div>
+    <div class="q" id="qt"></div>
+    <div id="ops"></div>
+    <div class="exp" id="ex"></div>
+    <div class="nav">
+      <button class="btn" id="pv">Sebelumnya</button>
+      <button class="btn main" id="nx">Berikutnya</button>
+    </div>
+    <p class="note" id="warn"></p>
+  </div>
+  <div class="glass dots" id="dots"></div>
+</section>
+
+<section id="s2" class="screen">
+  <div class="glass score">
+    <h1 id="rn"></h1>
+    <div class="big" id="sc"></div>
+    <div class="stats" id="st"></div>
+    <button class="btn main" id="rv">Lihat pembahasan</button>
+    <button class="btn" id="rs">Ulangi kuis</button>
+  </div>
+  <div id="review"></div>
+</section>
+
+</main>
+<script>
+// [soal, [opsi A..E], indeks jawaban benar]
+const Q=[
+["Badan usaha merupakan kesatuan yuridis dan ekonomis dari faktor-faktor produksi, yang memiliki tujuan, salah satunya adalah .....",["mencari laba semata","membina usaha koperasi","membina usaha badan swasta","memberi layanan pada masyarakat","menjadi pesaing pemerintah"],3],
+["Perhatikan badan-badan usaha berikut:\n1) Firmai\n2) BUMN\n3) Perseroan Terbatas\n4) BUMS\n5) Koperasi\nBentuk badan usaha menurut aspek yuridis ditunjukkan oleh nomor .....",["1), 2) dan 3)","1), 3) dan 5)","2), 3) dan 4)","2), 4) dan 5)","3), 4) dan 5)"],1],
+["Badan usaha ini menjadi salah satu sumber pendapatan pemerintah provinsi dan kabupaten atau kota. Modalnya bersumber dari pemerintah dan pengangkatan direksinya dalam banyak hal ditentukan oleh kepala daerah. Badan usaha yang dimaksud adalah .....",["firma","koperasi","perseroan terbatas","perusahaan umum","badan usaha milik daerah"],4],
+["Badan usaha milik swasta memiliki beberapa peran. Peran yang paling menonjol adalah .....",["menyediakan lapangan kerja bagi masyarakat","badan yang menjadi tempat orang melakukan usaha di negara ini","mengambil alih kegiatan pemerintah di bidang pengembangan ekspor","menstabilkan kegiatan ekonomi terutama dalam pemerataan pendapatan","menormalisasikan hubungan badan usaha dengan semua yang memiliki kepentingan dalam dunia usaha"],0],
+["Sebuah badan usaha yang hanya milik satu orang, dia sebagai pemilik, supervisor, karyawan, dan pengelola perusahaan. Jika laba dia nikmati sendiri dan jika mengalami kerugian dia tanggung sendiri. Perusahaan ini adalah .....",["Firma","kartel","perseroan terbatas","perseroan komanditer","perusahaan perseorangan"],4],
+["Salah satu peran BUMD adalah mengefisienkan pelayanan publik. Berikut yang merupakan kelebihan BUMD ....",["maju mundurnya bergantung pada kepala daerah","pengelolaannya menyangkut birokrasinya","sumber pendapatan milik daerah","sering kekurangan modal","melatih tenaga kerja"],2],
+["Modal koperasi salah satunya diperoleh dari simpanan anggota. Simpanan anggota yang tidak dapat diambil selama menjadi anggota adalah simpanan .....",["pokok","sukarela","awal","pokok","modal"],3],
+["Koperasi di Indonesia pertama kali didirikan pada tahun 1895 oleh Raden Arya Wirya Atmaja. Koperasi ini dibentuk di Indonesia ditujukan untuk .....",["pegawai negeri pribumi agar terbebas dari utang","pedagang pasar","pegawai dan pamong desa","ibu rumah tangga","pedagang kecil dan menengah"],0],
+["Fungsi manajemen yang memastikan pekerjaan sesuai dengan rencana, mencegah adanya kesalahan, menciptakan kondisi agar karyawan bertanggungjawab dalam melaksanakan pekerjaan, mengadakan koreksi terhadap kegagalan yang timbul, dan memberi jalan keluar atas suatu kesalahan disebut ....",["Perencanaan","Pengorganisasian","Pengarahan","Pengkoordinasian","Pengawasan"],4],
+["Perhatikan beberapa pernyataan berikut.\n1) Pengelolaan dilaksanakan secara demokratis\n2) Berperan secara aktif dalam upaya mempertinggi kualitas kehidupan masyarakat\n3) Pembagian balas jasa yang terbatas terhadap modal\n4) Membangun dan mengembangkan potensi dan kemampuan ekonomi anggota dan masyarakat\n5) Keanggotaan bersifat terbuka dan sukarela\nPrinsip badan usaha berbentuk koperasi ditunjukkan oleh nomor . . .",["1), 2), dan 3)","1), 2), dan 4)","1), 3), dan 5)","2), 4), dan 5)","3), 4), dan 5)"],2],
+["Perusahaan tekstil \"Mandiri Jaya\" memiliki karyawan berjumlah seratus orang, sebagian karyawan di-PHK karena perusahaan tersebut menggunakan mesin yang berteknologi, maka pemilik perusahaan memanggil bagian manajemen untuk memberikan uang pesangon bagi pegawai yang di-PHK. Cara yang paling tepat untuk menyelesaikan masalah melalui bidang manajemen adalah...",["Manajemen keuangan mengalokasikan dana dan menghitung pesangon yang akan diberikan","Manajemen produksi dengan menggunakan mesin hasil produksi dapat menghasilkan lebih banyak.","Manajemen pemasaran dapat memperluas pemasaran produk dengan membuka cabang di luar kota.","Manajemen keuangan menambah pengalokasian dana untuk memperbesar produksi","Manajemen personalia mengurangi tenaga kerja karena diganti dengan mesin teknologi"],0],
+["Hasil penjumlahan nilai akhir barang dan jasa yang dihasilkan oleh suatu negara dalam periode tertentu merupakan pengertian pendapatan nasional jika dilihat berdasarkan pendekatan ....",["produksi","pendapatan","pengeluaran","konsumsi","distribusi"],0],
+["Menghitung pendapatan nasional dengan menjumlahkan seluruh sewa (rent), upah/gaji (wages), bunga (interest), dan laba (profit) sehingga menghasilkan rumus Y = R+W+I+P ; adalah menghitung pendapatan nasional dengan menggunakan pendekatan.....",["Pengeluaran","Produksi","Pendapatan","Konsumsi","distribusi"],2],
+["Mr. Albert adalah Presiden di suatu negara. Mr. Albert ingin meningkatkan pendapatan negaranya. Oleh karena itu, Mr. Albert melihat data pendapatan nasional untuk mengetahui sektor unggulan di negaranya. Manfaat pendapatan nasional yang tercermin pada deskripsi tersebut adalah ....",["Mengetahui perekonomian antardaerah","Menjadi sumber informasi bagi masyarakat","Mengetahui struktur perekonomian suatu negara","Membandingkan kemajuan ekonomi antarnegara","Mengetahui perkembangan perekonomian dari tahun ke tahun"],2],
+["Jika suatu negara terdapat kelompok 40% penduduk termiskin menerima pendapatan lebih dari 17% pendapatan nasional, sesuai kriteria Bank Dunia negara tersebut berada pada tingkat ketimpangan distribusi pendapatan.....",["sangat tinggi","sangat rendah","menengah","tinggi","rendah"],4],
+["Perhatikan uraian di bawah ini!\n1) Terjadinya peningkatan GNP dan pendapatan per kapita dari tahun ke tahun\n2) Ditemukan berbagai sumber produktif serta dapat dioptimalkan dengan baik\n3) Mengalami perubahan struktur ekonomi\n4) Peningkatan GNP dan pendapatan per kapita disertai pemerataan\n5) Adanya inovasi serta penguasaan dan pengembangan IPTEK\nDari uraian di atas, yang termasuk ciri-ciri pembangunan ekonomi yaitu ....",["1, 2, dan 3","1, 3, dan 5","1, 4, dan 5","2, 3, dan 5","3, 4, dan 5"],3],
+["Perhatikan data berikut!\n1) Sumber daya manusia yang banyak.\n2) Kesempatan kerja yang sempit.\n3) Sumber daya alam yang melimpah.\n4) Modal yang sedikit.\n5) Penguasaan teknologi modern.\nDari pernyataan di atas yang termasuk faktor-faktor yang menghambat pembangunan ekonomi di negara berkembang adalah ....",["1), 2), dan 3)","1), 2), dan 4)","1), 3), dan 5)","2), 3), dan 4)","2), 3), dan 5)"],1],
+["Negara Astina pada tahun 2025 memperoleh GNP sebesar Rp400 triliun, sedangkan jumlah penduduk negara tersebut sebesar 80 juta jiwa. Pendapatan per kapita Negara Astina adalah ....",["Rp5.000.000,00","Rp500.000,00","Rp50.000,00","Rp5.000,00","Rp500,00"],0],
+["Friedrich List membagi tingkatan perekonomian atas masa berburu dan mengembara, masa beternak dan bertani, serta masa kerajinan, industri, dan perdagangan. Dasar pembagian tingkatan perekonomian itu adalah ....",["Kualitas SDM yang tersedia","Cara pertukaran","Teknik berproduksi","Jarak antara produsen dan konsumen","Susunan organisasi dan ideologi masyarakat"],2],
+["Tokoh ini membagi pertumbuhan ekonomi menjadi beberapa masa, yaitu masa pertukaran dengan barter, masa pertukaran dengan uang, dan masa pertukaran dengan kredit. Tokoh ekonomi tersebut adalah ....",["Friedrich List","Schumpeter","Bruno Hildebrand","W. W. Rostow","Karl Bucher"],2],
+["Pendapatan nasional suatu negara bertambah lebih besar daripada pertambahan penduduk. Hal ini menunjukkan ....",["Pendapatan masyarakat seimbang","Tingkat kesejahteraan penduduk menurun","Pendapatan per kapitanya meningkat","Pendapatan per kapita menurun","Pertumbuhan penduduk lambat"],2],
+["Kesenjangan sosial ekonomi diartikan sebagai tingkat pertumbuhan sosial ekonomi yang tidak sama terjadi pada masyarakat yang melaksanakan pembangunan. Makin tinggi tingkat kesenjangan sosial ekonominya, memperlihatkan adanya ....",["Etos kerja masyarakat yang kurang produktif","Besarnya pertumbuhan ekonomi suatu daerah","Perkembangan teknologi dan jaringan informasi suatu daerah","Ketidakadilan dalam sektor pembangunan sarana dan prasarana","Besarnya perbedaan untuk mendapat kesempatan-kesempatan dalam pembangunan"],4],
+["Pertumbuhan penduduk yang tidak terkendali menyebabkan proses pembangunan ekonomi menjadi terhambat. Keadaan ini menunjukkan bahwa pertambahan penduduk dapat menimbulkan masalah....",["Daya beli masyarakat berkurang","Keterbatasan lapangan kerja sehingga tingkat pengangguran tinggi","Inflasi yang menyebabkan perekonomian tidak stabil","Keterbatasan tanah pemukiman menjadi terbatas","Kelangkaan barang dan jasa yang dibutuhkan Masyarakat"],1],
+["Berbagai kemudahan dan kemajuan di wilayah perkotaan mendorong banyak warga desa mengadu nasib ke kota agar kehidupan ekonomi mereka lebih baik. Realitas tersebut menunjukkan bentuk ketimpangan ....",["Sosial","Ekonomi","Kemajuan","Pendidikan","Intelektualitas"],1],
+["Berdasarkan undang-undang nomor 13 tahun 2003 tentang ketenagakerjaan yang dimaksud dengan tenaga kerja adalah....",["Setiap masyarakat yang sedang atau tidak sedang bekerja","Tenaga kerja yang mampu melakukan pekerjaan guna menghasilkan produk atau jasa.","Adalah penduduk yang memenuhi persyaratan untuk bekerja sudah bekerja tetapi belum memiliki pekerjaan.","Masyarakat yang bekerja baik di sektor pemerintah maupun di sektor swasta.","Setiap orang yang mampu melakukan pekerjaan guna menghasilkan barang dan atau jasa baik untuk memenuhi kebutuhan sendiri maupun untuk masyarakat"],4],
+["Berikut ini yang merupakan salah satu cara meningkatkan kualitas tenaga kerja adalah ....",["Mengurangi pendidikan","Membatasi pelatihan kerja","Meningkatkan pendidikan dan keterampilan","Mengurangi penggunaan teknologi","Membatasi kesempatan bekerja"],2],
+["Sebuah perusahaan mengganti sebagian besar pekerjanya dengan mesin otomatis. Akibatnya, beberapa pekerja kehilangan pekerjaan karena tidak memiliki keterampilan untuk mengoperasikan teknologi baru. Jenis pengangguran yang terjadi adalah ....",["Pengangguran musiman","Pengangguran friksional","Pengangguran struktural","Pengangguran sukarela","Pengangguran tehnologi"],4],
+["Pemerintah daerah memiliki tingkat pengangguran yang tinggi karena sebagian besar penduduknya hanya memiliki pendidikan dasar. Program paling tepat untuk mengatasi masalah tersebut adalah ....",["Mengurangi jumlah sekolah","Memberikan pelatihan keterampilan dan pendidikan vokasi","Menghentikan pembangunan industri","Mengurangi kesempatan magang","Membatasi investasi perusahaan"],1],
+["Sebuah daerah memiliki banyak lulusan perguruan tinggi, tetapi angka pengangguran tetap tinggi. Setelah diteliti, ternyata keterampilan lulusan tidak sesuai dengan kebutuhan industri. Solusi yang paling tepat adalah ....",["Menambah jumlah lulusan tanpa memperhatikan kualitas","Mengurangi hubungan antara sekolah dan industri","Menyesuaikan kurikulum pendidikan dengan kebutuhan dunia kerja","Menghentikan kegiatan pelatihan kerja","Membatasi penerimaan tenaga kerja"],2],
+["Sebuah perusahaan membuka lowongan kerja, tetapi sebagian besar pelamar tidak memenuhi kualifikasi yang dibutuhkan. Kondisi tersebut menunjukkan adanya ....",["Kelebihan tenaga kerja terampil","Ketidaksesuaian antara kompetensi tenaga kerja dan kebutuhan pasar kerja","Pemerataan kesempatan kerja","Penurunan jumlah angkatan kerja","Peningkatan kesejahteraan seluruh masyarakat"],1],
+["Pemerintah ingin mengurangi pengangguran sekaligus meningkatkan pertumbuhan ekonomi. Kebijakan yang paling efektif untuk mencapai kedua tujuan tersebut adalah ....",["Mengurangi investasi dan membatasi industri","Meningkatkan investasi produktif, mendukung UMKM, dan mengembangkan pelatihan tenaga kerja","Mengurangi pendidikan dan keterampilan masyarakat","Membatasi pendirian perusahaan baru","Mengurangi pembangunan infrastruktur"],1],
+["Penduduk usia kerja yang siap bekerja, baik yang sudah bekerja maupun yang sedang mencari pekerjaan disebut.....",["Tenaga kerja","Angkatan kerja","Kesempatan kerja","Bukan Angkatan kerja","Pasar tenaga kerja"],1],
+["Setiap orang yang mampu melakukan pekerjaan untuk menghasilkan barang atau jasa baik untuk memenuhi kebutuhan sendiri maupun masyarakat disebut.....",["Tenaga kerja","Angkatan kerja","Kesempatan kerja","Bukan Angkatan kerja","Pasar tenaga kerja"],0],
+["Clara seorang dokter di rumah sakit terkenal. Clara kuliah di UGM Fakultas Kedokteran. Clara mempunyai pendidikan tinggi dan bekerja sesuai dengan pendidikan yang diperolehnya. Clara disebut tenaga kerja.....",["terlatih","terampil","terdidik","tidak terdidik dan tidak terlatih","Profesional"],2],
+["Setelah pulang sekolah Aril membantu ibunya mengupas bawang merah milik Pak Somad juragan bawang di desanya. Ia dibayar Rp 100.000 karena mengupas bawang sebanyak 10 kg. Perhitungan upah yang didasarkan pada jumlah barang yang dihasilkan oleh seseorang disebut.....",["Upah menurut waktu","Upah Borongan","Upah bonus","Upah mitra usaha","Upah menurut satuan hasil"],4],
+["Gerald menerima pekerjaan membuat grafiti disebuah coffe shop ternama dengan mendapat upah sebesar Rp 10.000.000,00 Jumlah tersebut merupakan hasil negosiasi antara Gerad dan Raya diawal penentuan proyek pembuatan grafiti di coffee shopnya. Berdasarkan ilustrasi tersebut, maka sistem upah yang diterapkan adalah.....",["Upah bulanan","Upah mitra usaha","Upah Borongan","Upah harian","Upah minimum"],2],
+["Lukman sudah satu tahun yang lalu lulus SMA. Setiap hari dia masih di rumah karena dia memang belum bekerja dan benar-benar belum memiliki pekerjaan. Dalam kondisi seperti itu Lukman disebut.....",["Tenaga kerja","Angkatan kerja","Setengah pengangguran","Bukan Angkatan kerja","Pengangguran"],4],
+["Rachel sudah berusia 17 tahun. Menurut UU No.13 tahun 2003 tentang ketenagakerjaan, penduduk usia kerja karena berusia antara 15 s/d 65 tahun. Tetapi saat ini Rachel masih sekolah di kelas XI SMA. Maka Rachel disebut.....",["Usia kerja","Bukan usia kerja","Angkatan kerja","Bukan angkatan kerja","Tenaga kerja"],3],
+["Anindita 5 bulan yang lalu kerja di PT Seger Waras yang memproduksi sepatu merk terkenal. Sudah satu bulan ini Anindita tidak bekerja karena menunggu pekerjaan baru setelah keluar dari pekerjaan sebelumnya, Ia termasuk pengangguran ....",["Struktural","Friksional","Musiman","Teknologi","Siklus"],1],
+["Pengangguran musiman umumnya terjadi pada masyarakat yang bekerja di sektor ....",["Perbankan","Pertanian","Pendidikan","Kesehatan","Teknologi informasi"],1]
+];
+const EX=["Badan usaha adalah kesatuan yuridis dan ekonomis dari faktor produksi yang bertujuan memberi layanan kepada masyarakat, selain mencari laba. Laba bukan satu-satunya tujuan, jadi opsi 'mencari laba semata' keliru.", "Menurut aspek yuridis (hukum), bentuk badan usaha adalah Firma, Perseroan Terbatas, dan Koperasi (1, 3, 5). BUMN dan BUMS dibedakan berdasarkan kepemilikan modal, bukan aspek hukum.", "Badan usaha milik daerah (BUMD) modalnya dari pemerintah daerah, direksinya diangkat kepala daerah, dan menjadi sumber pendapatan asli daerah provinsi/kabupaten/kota.", "Peran paling menonjol badan usaha swasta adalah menyediakan lapangan kerja bagi masyarakat. Opsi lain lebih menggambarkan peran pemerintah atau tidak spesifik.", "Usaha yang dimiliki, dikelola, dan ditanggung untung-ruginya oleh satu orang adalah perusahaan perseorangan.", "Kelebihan BUMD adalah menjadi sumber pendapatan milik daerah (PAD). Bergantung pada kepala daerah, birokrasi, dan kekurangan modal adalah kelemahan, bukan kelebihan.", "Simpanan pokok dibayar sekali saat masuk dan tidak dapat diambil selama masih menjadi anggota. Simpanan sukarela justru boleh diambil sewaktu-waktu. (Opsi A dan D sama-sama 'pokok', keduanya dianggap benar.)", "Koperasi pertama (1895) didirikan Raden Arya Wirya Atmaja di Purwokerto untuk menolong pegawai negeri pribumi agar terbebas dari jeratan utang rentenir.", "Pengawasan adalah fungsi manajemen yang memastikan pekerjaan sesuai rencana, mencegah dan mengoreksi kesalahan, serta membuat karyawan bertanggung jawab.", "Prinsip koperasi: pengelolaan demokratis (1), balas jasa terbatas terhadap modal (3), keanggotaan terbuka dan sukarela (5). Nomor 2 dan 4 adalah tujuan/peran koperasi, bukan prinsip.", "Masalahnya adalah pesangon bagi karyawan yang di-PHK, yaitu urusan dana. Maka manajemen keuangan yang mengalokasikan dana dan menghitung pesangon adalah solusi paling tepat.", "Pendekatan produksi menjumlahkan nilai akhir (final) barang dan jasa yang dihasilkan suatu negara dalam periode tertentu.", "Rumus Y = R + W + I + P (sewa, upah, bunga, laba) adalah penghitungan pendapatan nasional dengan pendekatan pendapatan, yaitu menjumlahkan balas jasa faktor produksi.", "Dengan melihat data pendapatan nasional, Mr. Albert dapat mengetahui struktur perekonomian negara, termasuk sektor unggulannya.", "Menurut kriteria Bank Dunia, jika 40% penduduk termiskin menerima lebih dari 17% pendapatan nasional, ketimpangan distribusi pendapatan tergolong rendah. Kurang dari 12% = tinggi, 12-17% = sedang.", "Sesuai kunci soal, nomor 2, 3, dan 5 (sumber produktif dioptimalkan, perubahan struktur ekonomi, inovasi IPTEK) adalah ciri pembangunan ekonomi. Nomor 1 dan 4 lebih menekankan peningkatan GNP/pendapatan per kapita.", "Faktor penghambat pembangunan di negara berkembang: SDM banyak tetapi kurang berkualitas (1), kesempatan kerja sempit (2), dan modal sedikit (4). SDA melimpah dan teknologi modern justru faktor pendukung.", "Pendapatan per kapita = GNP : jumlah penduduk = Rp400 triliun : 80 juta = Rp5.000.000,00.", "Friedrich List membagi tingkat perekonomian berdasarkan teknik berproduksi: berburu/mengembara, beternak/bertani, kerajinan, industri, dan perdagangan.", "Bruno Hildebrand membagi perkembangan ekonomi menurut cara pertukaran: barter, uang, dan kredit.", "Jika pendapatan nasional tumbuh lebih cepat daripada jumlah penduduk, maka pendapatan per kapita meningkat.", "Makin tinggi kesenjangan sosial ekonomi, makin besar perbedaan kesempatan yang diperoleh masyarakat dalam pembangunan.", "Penduduk yang tidak terkendali membuat lapangan kerja terbatas sehingga pengangguran tinggi dan pembangunan terhambat.", "Warga desa pindah ke kota karena kesenjangan kemajuan, terutama peluang mencari penghidupan. Ini mencerminkan ketimpangan ekonomi.", "Menurut UU No. 13 Tahun 2003, tenaga kerja adalah setiap orang yang mampu melakukan pekerjaan untuk menghasilkan barang/jasa, baik untuk kebutuhan sendiri maupun masyarakat.", "Kualitas tenaga kerja ditingkatkan melalui pendidikan dan keterampilan, bukan dengan mengurangi atau membatasinya.", "Pekerja kehilangan pekerjaan karena digantikan mesin otomatis. Ini disebut pengangguran teknologi (jenis ini juga dekat dengan struktural, namun kunci menetapkan teknologi).", "Penduduk berpendidikan dasar perlu dibekali pelatihan keterampilan dan pendidikan vokasi agar siap bekerja.", "Masalahnya adalah ketidaksesuaian keterampilan dengan kebutuhan industri, sehingga kurikulum perlu disesuaikan dengan kebutuhan dunia kerja.", "Pelamar tidak memenuhi kualifikasi berarti kompetensi tenaga kerja tidak sesuai dengan kebutuhan pasar kerja.", "Menurunkan pengangguran sekaligus menumbuhkan ekonomi perlu investasi produktif, dukungan UMKM, dan pelatihan tenaga kerja.", "Angkatan kerja adalah penduduk usia kerja yang siap bekerja, baik yang sudah bekerja maupun yang sedang mencari pekerjaan.", "Tenaga kerja adalah setiap orang yang mampu bekerja menghasilkan barang atau jasa. Angkatan kerja hanya yang sudah/sedang mencari kerja.", "Clara berpendidikan tinggi dan bekerja sesuai pendidikannya, sehingga disebut tenaga kerja terdidik.", "Upah yang dihitung dari jumlah barang yang dihasilkan (10 kg bawang = Rp100.000) adalah upah menurut satuan hasil.", "Upah ditetapkan di awal lewat negosiasi untuk menyelesaikan suatu proyek, sehingga disebut upah borongan.", "Lukman usia kerja, mau dan siap bekerja, tetapi belum memiliki pekerjaan sama sekali, maka ia pengangguran (terbuka).", "Rachel masih sekolah sehingga tidak bekerja atau mencari kerja. Ia termasuk bukan angkatan kerja (pelajar).", "Anindita menganggur sementara karena berpindah pekerjaan dan menunggu pekerjaan baru. Itu pengangguran friksional.", "Pengangguran musiman umumnya terjadi di sektor pertanian, karena pekerjaan bergantung pada musim tanam dan panen."];
+const ok_=(i,a)=>a===Q[i][2]||(i===6&&a===0);
+const L="ABCDE",$=id=>document.getElementById(id);
+let ans=[],cur=0,name="";
+function show(n){document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('on',i===n));scrollTo(0,0)}
+function start(){ans=Array(Q.length).fill(null);cur=0;buildDots();render();show(1)}
+function buildDots(){$('dots').innerHTML=Q.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="Soal ${i+1}">${i+1}</button>`).join('')}
+function render(){
+  const q=Q[cur];
+  $('qn').textContent=`Soal ${cur+1} dari ${Q.length}`;
+  $('qt').textContent=q[0];
+  const a=ans[cur],done=a!==null;
+  const cl=i=>!done?(a===i?' sel':''):(ok_(cur,i)?' ok':(a===i?' no':''));
+  $('ops').innerHTML=q[1].map((o,i)=>`<button class="opt${cl(i)}" data-i="${i}"><span class="k">${L[i]}</span><span></span></button>`).join('');
+  [...$('ops').children].forEach((b,i)=>b.lastChild.textContent=q[1][i]);
+  const ex=$('ex');ex.className='exp'+(done?' on '+(ok_(cur,a)?'g':'r'):'');
+  if(done){ex.innerHTML='<b></b><span></span>';ex.firstChild.textContent=ok_(cur,a)?'✓ Jawaban benar':'✗ Jawaban salah. Jawaban benar: '+L[q[2]]+'. '+q[1][q[2]];ex.lastChild.textContent=EX[cur]}
+  const d=ans.filter(a=>a!==null).length;
+  $('pb').style.width=d/Q.length*100+'%';
+  $('cnt').textContent=d+'/'+Q.length;
+  $('who').textContent=name;
+  $('pv').disabled=cur===0;
+  $('nx').textContent=cur===Q.length-1?'Selesai & kumpulkan':'Berikutnya';
+  $('warn').textContent='';
+  document.querySelectorAll('.dot').forEach((b,i)=>{b.classList.toggle('done',ans[i]!==null);b.classList.toggle('cur',i===cur)});
+}
+function finish(){
+  const un=ans.filter(a=>a===null).length;
+  if(un&&!finish.sure){finish.sure=1;$('warn').textContent=`Masih ada ${un} soal belum dijawab. Tekan tombol lagi untuk tetap mengumpulkan.`;return}
+  finish.sure=0;
+  let ok=0,no=0;ans.forEach((a,i)=>{if(a===null)return;ok_(i,a)?ok++:no++});
+  $('rn').textContent=name;
+  $('sc').textContent=Math.round(ok/Q.length*100);
+  $('st').innerHTML=`<span class="chip">Benar ${ok}</span><span class="chip">Salah ${no}</span><span class="chip">Kosong ${Q.length-ok-no}</span>`;
+  $('review').innerHTML='';
+  show(2);
+}
+function review(){
+  $('review').innerHTML=Q.map((q,i)=>{
+    const a=ans[i],c=q[2],good=a!==null&&ok_(i,a);
+    return `<div class="glass rev"><div class="qn">Soal ${i+1}</div><div class="q"></div>
+    <p class="${good?'t':'f'}">Jawaban Anda: ${a===null?'(kosong)':L[a]+'. '+'<span class="x"></span>'}</p>
+    ${good?'':`<p class="t">Jawaban benar: ${L[c]}. <span class="y"></span></p>`}<p class="z"></p></div>`}).join('');
+  [...$('review').children].forEach((el,i)=>{
+    el.querySelector('.q').textContent=Q[i][0];
+    el.querySelector('.z').textContent='Penjelasan: '+EX[i];
+    const x=el.querySelector('.x'),y=el.querySelector('.y');
+    if(x)x.textContent=Q[i][1][ans[i]];
+    if(y)y.textContent=Q[i][1][Q[i][2]];
+  });
+  $('review').scrollIntoView({behavior:'smooth'});
+}
+$('go').onclick=()=>{const v=$('nm').value.trim();if(!v){$('err').textContent='Isi nama dulu sebelum mulai.';$('nm').focus();return}name=v;start()};
+$('nm').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||ans[cur]!==null)return;ans[cur]=+b.dataset.i;finish.sure=0;render()};
+$('pv').onclick=()=>{cur--;render()};
+$('nx').onclick=()=>{if(cur<Q.length-1){cur++;render()}else finish()};
+$('dots').onclick=e=>{const b=e.target.closest('.dot');if(b){cur=+b.dataset.i;render()}};
+$('rv').onclick=review;
+$('rs').onclick=()=>{show(0)};
+</script>
+</body>
+</html>
